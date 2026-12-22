@@ -29,13 +29,16 @@ function Backup-File($path) {
     Write-Host "  Sicherung: $path.bak-$stamp"
 }
 
-# Dateien, die 1:1 kopiert werden. Regeln in ~/.claude/rules, die nicht aus diesem
+# Dateien, die 1:1 kopiert werden. Regeln und Skills in ~/.claude, die nicht aus diesem
 # Repository stammen, bleiben unberührt.
 $files = @('CLAUDE.md', 'statusline.ps1') +
-    (Get-ChildItem (Join-Path $repo 'rules') -Filter '*.md' | ForEach-Object { "rules/$($_.Name)" })
+    (Get-ChildItem (Join-Path $repo 'rules') -Filter '*.md' | ForEach-Object { "rules/$($_.Name)" }) +
+    (Get-ChildItem (Join-Path $repo 'skills') -File -Recurse |
+        ForEach-Object { [IO.Path]::GetRelativePath($repo, $_.FullName).Replace('\', '/') })
 foreach ($name in $files) {
     $src = Join-Path $repo $name
     $dst = Join-Path $ClaudeDir $name
+    New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
     if (Test-Path $dst) {
         if ((Get-FileHash $src).Hash -eq (Get-FileHash $dst).Hash) {
             Write-Host "= $name (unverändert)"

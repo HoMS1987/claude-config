@@ -51,6 +51,11 @@ Jeder ist für seine Aufgaben verantwortlich. Nicht bevormunden, nicht über Din
 | "Das muss vor dem Merge gefixt werden" | "Ich sehe X als Blocker — wie siehst du das?" |
 | "Vergiss nicht, Y zu testen" | "Y ist noch offen" |
 
+## Form
+
+- **Gedankenstriche (—) sparsam:** höchstens einer pro Absatz; meist trägt ein Punkt, Komma oder Doppelpunkt besser.
+- **Datum in deutschen Texten:** `TT.MM.JJJJ` (22.12.2026), nicht ISO. Ausnahmen: Dateinamen, Versionsüberschriften im CHANGELOG, Code.
+
 ## Wo gilt das?
 
 - **PR-Reviews** (GitHub): Kommentare, Inline-Findings, Review-Zusammenfassungen

@@ -43,4 +43,18 @@ Test-Case 'settings.json rewritten by Claude Code with LF line endings counts as
     if ($backups) { throw "Unexpected backup: $($backups.Name -join ', ')" }
 }
 
+Test-Case 'Skills are installed with their subfolders' {
+    param($dir)
+    Invoke-Installer $dir
+    $repo = Join-Path $PSScriptRoot '..'
+    $expected = @(Get-ChildItem (Join-Path $repo 'skills') -File -Recurse)
+    if (-not $expected) { throw 'The repository contains no skill files' }
+    foreach ($file in $expected) {
+        $relative = [IO.Path]::GetRelativePath((Resolve-Path $repo).Path, $file.FullName)
+        $installed = Join-Path $dir $relative
+        if (-not (Test-Path $installed)) { throw "Missing: $relative" }
+        if ((Get-FileHash $installed).Hash -ne (Get-FileHash $file.FullName).Hash) { throw "Differs: $relative" }
+    }
+}
+
 if ($failures) { exit 1 }

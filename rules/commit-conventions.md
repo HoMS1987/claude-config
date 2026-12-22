@@ -18,7 +18,7 @@ Beschreibung, die das Ergebnis der Analyse nennt — nicht das Symptom.
 ```
 
 Weitere Zeilen (Body) erklären bei Bedarf das Warum. Für Bugfixes gilt
-zusätzlich das Format aus `bugfix-tdd-first.md` (Cause, 5-Why, Test).
+zusätzlich das Format aus dem Skill `bugfix-tdd-first` (Cause, 5-Why, Test).
 
 ## Sprache
 
@@ -50,3 +50,11 @@ Ohne Issue entfällt die Nummer im Branch-Namen (`feature/<slug>`).
 1. Branch vom Ziel-Branch abzweigen (siehe `pull-requests.md`)
 2. Vor dem PR den Ziel-Branch per `git rebase` nachziehen — lineare Historie
 3. PR als **Squash-Merge** abschließen: ein Commit pro Branch im Ziel-Branch
+
+## Inhalt prüfen, nicht den Hash
+
+`git commit` liefert einen Hash, sobald *irgendetwas* gestaged war. Der Hash sagt nichts über den Inhalt.
+
+- Nach jedem Commit `git show --stat --format="" HEAD` und `git status --porcelain` ansehen.
+- `git stash pop` stellt den Index nicht wieder her; der nächste Commit enthält dann nur, was vorher gestaged war. Nach `pop` immer `git status` lesen, besser `git stash pop --index`.
+- Commit-Nachrichten mit `-F <datei>` oder Heredoc mit Anführungszeichen übergeben, nicht mit `-m "…"` (Backticks, siehe `shell-pitfalls.md`).

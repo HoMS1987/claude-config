@@ -10,6 +10,7 @@ paths:
 ## Markdown-Konventionen
 
 - **Keine horizontalen Linien** (`---`) verwenden — Überschriften statt Trennlinien
+- **Keine harten Zeilenumbrüche** im Fließtext: ein Absatz, eine Zeile. Harte Umbrüche brechen in Issues, PRs und Chat an falschen Stellen um und erzeugen bei jeder Änderung große Diffs. Bestehende Dateien werden nicht nur dafür umformatiert.
 
 ## README auf GitHub: immer Englisch
 
