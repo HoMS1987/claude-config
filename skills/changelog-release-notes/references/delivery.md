@@ -21,8 +21,8 @@ Enthält `release-text.md` danach nichts außer Leerzeilen (`grep -q "[^[:space:
 
 | Release | Text | Befehl |
 |---|---|---|
-| Pre-Release | Abschnitt aus `CHANGELOG.md` | `gh release create v1.3.0-rc.1 --prerelease --notes-file release-text.md` |
-| final, Anwendung | Abschnitt aus `RELEASE_NOTES.md`, darunter ein Link auf `CHANGELOG.md` am Tag | `gh release create v1.3.0 --notes-file release-text.md` |
+| Pre-Release | Abschnitt aus `CHANGELOG.md` | `gh release create 1.3.0-rc01 --prerelease --notes-file release-text.md` |
+| final, Anwendung | Abschnitt aus `RELEASE_NOTES.md`, darunter ein Link auf `CHANGELOG.md` am Tag | `gh release create 1.3.0 --notes-file release-text.md` |
 | final, Library | Abschnitt aus `CHANGELOG.md` | ebenso |
 
 Die Pre-Release-Seiten bleiben bestehen, auch wenn der CHANGELOG die Pre-Release-Abschnitte beim finalen Release zusammenfasst. Wer die Zwischenstände braucht, findet sie dort.

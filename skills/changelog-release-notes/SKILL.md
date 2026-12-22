@@ -5,6 +5,10 @@ description: Pflege von CHANGELOG.md und RELEASE_NOTES.md (Keep a Changelog, Sem
 
 # Changelog und Release Notes
 
+## Versionsschema
+
+Git-Tag = Versionsnummer, **ohne `v`-Präfix**: `1.2.3`. Pre-Releases mit zweistelliger Nummer **ohne Punkt**: `1.0.0-alpha01`, `1.0.0-beta01`, `1.0.0-rc01`. Details und Sortierung: `references/format.md`.
+
 ## Welche Dateien
 
 - `CHANGELOG.md`: in **jedem** Repository, technisch, nach [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) und [SemVer 2.0.0](https://semver.org/).
@@ -13,7 +17,7 @@ description: Pflege von CHANGELOG.md und RELEASE_NOTES.md (Keep a Changelog, Sem
 
 ## Grundsatz: Wer ein finales Release lädt, sieht keine Pre-Releases
 
-Pre-Releases (`x.y.z-alpha.N`, `-beta.N`, `-rc.N`) sind Zwischenstände für Tester. Ein Nutzer, der von der letzten finalen Version auf die nächste wechselt, will nur wissen, was sich **zwischen diesen beiden finalen Versionen** geändert hat. Deshalb:
+Pre-Releases (`x.y.z-alphaNN`, `-betaNN`, `-rcNN`, z. B. `1.3.0-rc01`) sind Zwischenstände für Tester. Ein Nutzer, der von der letzten finalen Version auf die nächste wechselt, will nur wissen, was sich **zwischen diesen beiden finalen Versionen** geändert hat. Deshalb:
 
 - Beim finalen Release werden alle Pre-Release-Abschnitte dieser Version im CHANGELOG zu **einem** Abschnitt zusammengefasst und entfernt (Ablauf unten).
 - `RELEASE_NOTES.md` bekommt nie einen Pre-Release-Abschnitt. Ihr Inhalt sammelt sich unter `[Unreleased]`, bis die finale Version erscheint.
@@ -34,9 +38,9 @@ Pre-Releases (`x.y.z-alpha.N`, `-beta.N`, `-rc.N`) sind Zwischenstände für Tes
 
 ## Beim Version-Bump (eigener `[CHORE]`-Commit)
 
-### Pre-Release (`x.y.z-rc.N` o. ä.)
+### Pre-Release (`x.y.z-rcNN` o. ä.)
 
-- CHANGELOG: `[Unreleased]` wird zu `## [x.y.z-rc.N] - YYYY-MM-DD`, darüber ein neues leeres `## [Unreleased]`.
+- CHANGELOG: `[Unreleased]` wird zu `## [x.y.z-rcNN] - YYYY-MM-DD`, darüber ein neues leeres `## [Unreleased]`.
 - RELEASE_NOTES: bleiben unverändert unter `[Unreleased]`.
 - Text für die Pre-Release-Seite bzw. den Test-Track: der Abschnitt aus dem CHANGELOG.
 
@@ -66,7 +70,7 @@ Eine finale Version ohne nutzerrelevante Änderungen bekommt in den RELEASE_NOTE
 
 ## Erstmalige Einführung
 
-**Nicht selbst entscheiden, ab welcher Version begonnen wird.** Die Tags auflisten (`git tag --sort=-v:refname`) und fragen:
+**Nicht selbst entscheiden, ab welcher Version begonnen wird.** Die Tags auflisten (`git -c versionsort.suffix=- tag --sort=-v:refname`) und fragen:
 
 - „Ab welcher Version sollen CHANGELOG und RELEASE_NOTES starten?“ Hinweis: so weit zurück wie möglich, mindestens bis zur ältesten Version, die noch genutzt wird. Vorhandene Release-Texte (GitHub-Releases, Store-Einträge) werden übernommen.
 - „Wo wurden Änderungen bisher dokumentiert?“ (z. B. GitHub-Releases, Store-Texte, nur Git-Historie)

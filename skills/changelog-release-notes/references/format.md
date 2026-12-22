@@ -14,8 +14,10 @@ Beide Dateien liegen im Repository-Root und sind auf Englisch geschrieben.
 ## Gemeinsame Regeln
 
 - Neueste Version oben; `## [Unreleased]` steht immer ganz oben. Sortiert wird nach Versionsnummer, nicht nach Datum: ein späteres `2.4.3` steht unter `3.0.0`.
-- Versionsüberschrift exakt `## [x.y.z] - YYYY-MM-DD` bzw. `## [x.y.z-rc.N] - YYYY-MM-DD`. Diese Zeile ist die maschinenlesbare Schnittstelle: Ein Werkzeug schneidet eine Version von `## [x.y.z]` bis zur nächsten `## [`-Überschrift aus.
-- Pre-Release-Bezeichner nach SemVer mit Punkt: `-alpha.1`, `-beta.2`, `-rc.1`. So sortieren sie korrekt (`rc.10` nach `rc.9`).
+- Versionsüberschrift exakt `## [x.y.z] - YYYY-MM-DD` bzw. `## [x.y.z-rcNN] - YYYY-MM-DD`. Diese Zeile ist die maschinenlesbare Schnittstelle: Ein Werkzeug schneidet eine Version von `## [x.y.z]` bis zur nächsten `## [`-Überschrift aus.
+- **Versionsschema:** Git-Tag und Versionsnummer sind identisch, **ohne `v`-Präfix**: `1.2.3`, `1.0.0-rc01`.
+- **Pre-Releases:** `-alpha`, `-beta` oder `-rc` plus **zweistellige** Nummer, **ohne Punkt**: `1.3.0-alpha01`, `1.3.0-beta02`, `1.3.0-rc01`. SemVer vergleicht solche Bezeichner als Text; die führende Null sorgt dafür, dass `rc10` nach `rc09` kommt (ab `rc100` stimmt das nicht mehr). `alpha` < `beta` < `rc` ergibt sich alphabetisch.
+- **Tags sortieren:** `git tag --sort=-v:refname` stellt `1.3.0-rc01` über `1.3.0`. Richtig sortiert `git -c versionsort.suffix=- tag --sort=-v:refname`.
 - Einzige Ausnahme vom Überschriftenformat ist der abschließende Baseline-Abschnitt `## [x.y.z] and earlier`. Als letzter Abschnitt stört er das Ausschneiden nicht.
 - Leere Kategorien entfallen.
 - Rein interne Änderungen erhalten keinen Eintrag.
@@ -79,7 +81,7 @@ Vorher:
 
 - Sync no longer stalls on slow connections
 
-## [1.3.0-rc.2] - 2026-11-10
+## [1.3.0-rc02] - 2026-11-10
 
 ### Changed
 
@@ -89,7 +91,7 @@ Vorher:
 
 - Offline mode lost changes made while the app was in the background
 
-## [1.3.0-rc.1] - 2026-11-03
+## [1.3.0-rc01] - 2026-11-03
 
 ### Added
 
@@ -103,7 +105,7 @@ Vorher:
 ## [1.2.0] - 2026-10-01
 ```
 
-Annahme: Der CSV-Export wurde in `rc.2` wieder entfernt, der Absturz bei leeren Listen bestand schon in `1.2.0`, das Hängen der Synchronisation erst seit `rc.1`.
+Annahme: Der CSV-Export wurde in `rc02` wieder entfernt, der Absturz bei leeren Listen bestand schon in `1.2.0`, das Hängen der Synchronisation erst seit `rc01`.
 
 Nachher:
 
