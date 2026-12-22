@@ -54,14 +54,14 @@ Skills live in `~/.claude/skills/` and load only when their description matches 
 ## Status line
 
 ```
-~\projects\myrepo | ⎇ main* ↑2 ↓1 | ███░░░░░░░ 33% | Opus 5.5 | 5h 22% ↻ 19:00 7d 11%
+~\projects\myrepo | ⎇ main* ↑2 ↓1 | ███░░░░░░░ 33% | Opus 5.5 | 5h 22% ↻ 19:00 7d 11% ↻ Fri 08:30
 ```
 
 - **Folder:** the home directory becomes `~`; paths longer than 40 characters are shortened to the last two levels.
 - **Git:** branch (the short commit hash on a detached HEAD), `*` for uncommitted changes, `↑`/`↓` for commits ahead of/behind the upstream. Only shown inside a repository.
 - **Context window:** usage, green below 50 %, yellow from 50 %, red from 80 %.
 - **Model:** the currently active model.
-- **Usage limits:** usage of the 5-hour and the weekly limit, plus the time at which the 5-hour window resets. Only shown when Claude Code provides the values (subscription).
+- **Usage limits:** usage of the 5-hour and the weekly limit, plus the time at which each window resets (with the weekday for the weekly limit, in the system language). Only shown when Claude Code provides the values (subscription).
 
 ## Requirements
 
@@ -96,9 +96,10 @@ It can be run any number of times.
 
 ```powershell
 ./tests/install.Tests.ps1
+./tests/statusline.Tests.ps1
 ```
 
-Runs `install.ps1` against temporary directories and exits with code 1 if a test fails. No test framework is required.
+The first runs `install.ps1` against temporary directories, the second feeds sample data to `statusline.ps1`. Both exit with code 1 if a test fails. No test framework is required.
 
 ## Notes
 

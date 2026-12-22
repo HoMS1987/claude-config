@@ -57,10 +57,11 @@ foreach ($l in @(@('5h', $j.rate_limits.five_hour), @('7d', $j.rate_limits.seven
         $u = [int][math]::Round([double]$used)
         $c = if ($u -ge 80) { 31 } elseif ($u -ge 50) { 33 } else { 32 }
         $item = "$dim$($l[0])$reset $e[${c}m$u%$reset"
-        # Reset-Uhrzeit (lokal) nur fuer das 5h-Fenster
-        if ($l[0] -eq '5h' -and $l[1].resets_at) {
+        # Local reset time; the 7d window also needs the weekday
+        if ($l[1].resets_at) {
             $at = [DateTimeOffset]::FromUnixTimeSeconds([long]$l[1].resets_at).LocalDateTime
-            $item += " $dim↻ $($at.ToString('HH:mm'))$reset"
+            $format = if ($l[0] -eq '7d') { 'ddd HH:mm' } else { 'HH:mm' }
+            $item += " $dim↻ $($at.ToString($format))$reset"
         }
         $limits += $item
     }
